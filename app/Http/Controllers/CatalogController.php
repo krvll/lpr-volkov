@@ -67,15 +67,36 @@ class CatalogController extends Controller
     public function byCategory(?string $category = null)
     {
         $products = collect($this->products());
-        if ($category) {
-            $products = $products->where('category', $category);
+
+        if (! $category) {
+            return view('catalog.categories', [
+                'title'      => 'Категории',
+                'categories' => $products->pluck('category')->unique()->sort()->values(),
+            ]);
         }
 
+        $products = $products->where('category', $category);
+        abort_if($products->isEmpty(), 404);
+
         return view('catalog.index', [
-            'title'    => $category ? "Категория: {$category}" : 'Все категории',
+            'title'    => "Категория: {$category}",
             'products' => $products,
             'search'   => null,
             'sort'     => 'name',
+        ]);
+    }
+
+    public function stats()
+    {
+        $products = collect($this->products());
+
+        return view('catalog.stats', [
+            'title' => 'Статистика каталога',
+            'count' => $products->count(),
+            'avg'   => $products->avg('price'),
+            'min'   => $products->min('price'),
+            'max'   => $products->max('price'),
+            'stock' => $products->sum('stock'),
         ]);
     }
 }
