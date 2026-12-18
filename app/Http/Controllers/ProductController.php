@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ProductRequest;
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -25,18 +27,35 @@ class ProductController extends Controller
 
     public function create()
     {
+        return view('products.form', [
+            'title'      => 'Новый товар',
+            'product'    => new Product(),
+            'categories' => Category::orderBy('name')->get(),
+        ]);
     }
 
-    public function store(Request $request)
+    public function store(ProductRequest $request)
     {
+        $product = Product::create($request->validated());
+
+        return redirect()->route('products.index')
+            ->with('status', "Добавлено: {$product->name} (id {$product->id})");
     }
 
     public function edit(Product $product)
     {
+        return view('products.form', [
+            'title'      => 'Редактирование',
+            'product'    => $product,
+            'categories' => Category::orderBy('name')->get(),
+        ]);
     }
 
-    public function update(Request $request, Product $product)
+    public function update(ProductRequest $request, Product $product)
     {
+        $product->update($request->validated());
+
+        return redirect()->route('products.index')->with('status', "Изменения сохранены: {$product->name}");
     }
 
     public function destroy(Product $product)
