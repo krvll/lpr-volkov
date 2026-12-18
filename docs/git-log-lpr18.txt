@@ -1,0 +1,151 @@
+commit 9da29e77827e77296f1131d02c72f90e1d6f0603
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:39:47 +0500
+
+    ЛПР18: README и отчёт, удалены лишние файлы шаблона
+
+ AGENTS.md            |  47 ----
+ CLAUDE.md            |  47 ----
+ README.md            |  79 +++----
+ docs/otchet-lpr18.md | 636 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 671 insertions(+), 138 deletions(-)
+
+commit 1aebaa5cf9f66d0a210b4c557955d07f597d40ab
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:36:54 +0500
+
+    ЛПР18: часовой пояс приложения из .env
+
+ .env.example   | 1 +
+ config/app.php | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+commit 15d403eb67b00012b5f9cc23003d6babf833a59f
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:36:19 +0500
+
+    ЛПР18 ⭐: статистика, список категорий, своя страница 404
+
+ app/Http/Controllers/CatalogController.php   | 27 ++++++++++++++++++++++++---
+ resources/views/catalog/categories.blade.php | 12 ++++++++++++
+ resources/views/catalog/stats.blade.php      | 13 +++++++++++++
+ resources/views/errors/404.blade.php         |  7 +++++++
+ routes/web.php                               |  1 +
+ 5 files changed, 57 insertions(+), 3 deletions(-)
+
+commit 4f668a1afd57d786d90b96a772a79dbc392dc5fe
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:35:58 +0500
+
+    ЛПР18 п.6: POST-форма
+
+ app/Http/Controllers/PageController.php | 23 +++++++++++++++++++++++
+ resources/views/feedback.blade.php      | 11 +++++++++++
+ 2 files changed, 34 insertions(+)
+
+commit d31efc3a4c820372316523a53826bd56c7ecf3b0
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:35:47 +0500
+
+    ЛПР18 п.5: Blade-шаблоны
+
+ resources/views/catalog/index.blade.php | 43 +++++++++++++++++++++++++++++++++
+ resources/views/catalog/show.blade.php  | 28 +++++++++++++++++++++
+ resources/views/layouts/app.blade.php   | 36 +++++++++++++++++++++++++++
+ 3 files changed, 107 insertions(+)
+
+commit 0edd64128622310d8a9f9f202e38f08799cd9443
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:35:19 +0500
+
+    ЛПР18 п.4: контроллер каталога
+
+ app/Http/Controllers/CatalogController.php | 81 ++++++++++++++++++++++++++++++
+ routes/web.php                             | 15 +++++-
+ 2 files changed, 94 insertions(+), 2 deletions(-)
+
+commit 32d65da5dc10ad15303d0423000ba6a4c9dcfd88
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:34:32 +0500
+
+    ЛПР18 п.3: маршрут с параметром
+
+ routes/web.php | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+commit b12aa4a74826b4df99d3df785bb1c239354127c4
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:34:09 +0500
+
+    ЛПР18 п.2: настройки .env и config/lab.php
+
+ .env.example   | 12 +++++++++---
+ config/lab.php |  9 +++++++++
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+
+commit 0de7b5aea386de3f361ad52405b4430ccbd07a17
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:33:59 +0500
+
+    ЛПР18 п.1: установка Laravel
+
+ .editorconfig                                      |   18 +
+ .env.example                                       |   65 +
+ .gitattributes                                     |   11 +
+ .gitignore                                         |   27 +
+ .npmrc                                             |    2 +
+ AGENTS.md                                          |   47 +
+ CLAUDE.md                                          |   47 +
+ README.md                                          |   58 +
+ app/Http/Controllers/Controller.php                |    8 +
+ app/Models/User.php                                |   32 +
+ app/Providers/AppServiceProvider.php               |   24 +
+ artisan                                            |   18 +
+ bootstrap/app.php                                  |   21 +
+ bootstrap/cache/.gitignore                         |    2 +
+ bootstrap/providers.php                            |    7 +
+ composer.json                                      |   86 +
+ composer.lock                                      | 8578 ++++++++++++++++++++
+ config/app.php                                     |  126 +
+ config/auth.php                                    |  117 +
+ config/cache.php                                   |  136 +
+ config/database.php                                |  184 +
+ config/filesystems.php                             |   80 +
+ config/logging.php                                 |  140 +
+ config/mail.php                                    |  118 +
+ config/queue.php                                   |  129 +
+ config/services.php                                |   38 +
+ config/session.php                                 |  233 +
+ database/.gitignore                                |    1 +
+ database/factories/UserFactory.php                 |   45 +
+ .../0001_01_01_000000_create_users_table.php       |   49 +
+ .../0001_01_01_000001_create_cache_table.php       |   35 +
+ .../0001_01_01_000002_create_jobs_table.php        |   59 +
+ database/seeders/DatabaseSeeder.php                |   25 +
+ package.json                                       |   19 +
+ phpunit.xml                                        |   36 +
+ public/.htaccess                                   |   25 +
+ public/favicon.ico                                 |    0
+ public/index.php                                   |   20 +
+ public/robots.txt                                  |    2 +
+ resources/css/app.css                              |    9 +
+ resources/js/app.js                                |    1 +
+ resources/views/welcome.blade.php                  |  223 +
+ routes/console.php                                 |    8 +
+ routes/web.php                                     |    7 +
+ storage/app/.gitignore                             |    4 +
+ storage/app/private/.gitignore                     |    2 +
+ storage/app/public/.gitignore                      |    2 +
+ storage/framework/.gitignore                       |   10 +
+ storage/framework/cache/.gitignore                 |    4 +
+ storage/framework/cache/data/.gitignore            |    2 +
+ storage/framework/cache/locks/.gitignore           |    2 +
+ storage/framework/sessions/.gitignore              |    2 +
+ storage/framework/testing/.gitignore               |    2 +
+ storage/framework/views/.gitignore                 |    2 +
+ storage/logs/.gitignore                            |    2 +
+ tests/Feature/ExampleTest.php                      |   19 +
+ tests/TestCase.php                                 |   10 +
+ tests/Unit/ExampleTest.php                         |   16 +
+ vite.config.js                                     |   24 +
+ 59 files changed, 11019 insertions(+)
