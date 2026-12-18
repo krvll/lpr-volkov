@@ -16,6 +16,10 @@ class ProductController extends Controller
         $request->validate([
             'sort'     => ['sometimes', 'in:name,-name,price,-price,stock,-stock'],
             'per_page' => ['sometimes', 'integer', 'between:1,50'],
+        ], [
+            'sort.in'          => 'Сортировка возможна только по полям: name, price, stock (с «-» по убыванию).',
+            'per_page.integer' => 'per_page должно быть целым числом.',
+            'per_page.between' => 'per_page должно быть от :min до :max.',
         ]);
 
         $query = Product::with(['category', 'tags']);
