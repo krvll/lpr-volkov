@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('catalog.index'));
@@ -14,6 +15,8 @@ Route::prefix('catalog')->name('catalog.')->controller(CatalogController::class)
         ->where('code', '[A-Z]{2}-[0-9]{2}')->name('code');
     Route::get('/{id}', 'show')->whereNumber('id')->name('show');
 });
+
+Route::resource('products', ProductController::class)->except(['show']);
 
 Route::get('/feedback', [PageController::class, 'feedbackForm'])->name('feedback.form');
 Route::post('/feedback', [PageController::class, 'feedbackSend'])->name('feedback.send');

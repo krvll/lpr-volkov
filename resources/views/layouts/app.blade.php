@@ -13,6 +13,7 @@
             <div class="navbar-nav">
                 <a class="nav-link" href="{{ route('catalog.index') }}">Каталог</a>
                 <a class="nav-link" href="{{ route('catalog.category') }}">Категории</a>
+                <a class="nav-link" href="{{ route('products.index') }}">Товары (БД)</a>
                 <a class="nav-link" href="{{ route('feedback.form') }}">Обратная связь</a>
             </div>
         </div>
