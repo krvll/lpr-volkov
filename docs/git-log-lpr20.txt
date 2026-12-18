@@ -1,3 +1,31 @@
+commit 990f92c82af360f98e6b796891b95b1431059e29
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 14:03:19 +0500
+
+    ЛПР19-20: скриншоты в отчётах
+
+ docs/otchet-lpr19.docx                | Bin 34540 -> 425671 bytes
+ docs/otchet-lpr19.md                  |  10 +++++-----
+ docs/otchet-lpr20.docx                | Bin 27838 -> 121965 bytes
+ docs/otchet-lpr20.md                  |   4 ++--
+ docs/screenshots/lpr19-01-list.png    | Bin 0 -> 84567 bytes
+ docs/screenshots/lpr19-02-errors.png  | Bin 0 -> 68536 bytes
+ docs/screenshots/lpr19-03-added.png   | Bin 0 -> 87689 bytes
+ docs/screenshots/lpr19-04-updated.png | Bin 0 -> 88036 bytes
+ docs/screenshots/lpr19-05-deleted.png | Bin 0 -> 88548 bytes
+ docs/screenshots/lpr20-01-ping.png    | Bin 0 -> 7903 bytes
+ docs/screenshots/lpr20-02-run.png     | Bin 0 -> 91432 bytes
+ 11 files changed, 7 insertions(+), 7 deletions(-)
+
+commit 9361b70f5dfa9604c014e949b9490cca92511c81
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:50:34 +0500
+
+    ЛПР20: git-log-lpr20.txt
+
+ docs/git-log-lpr20.txt | 415 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 415 insertions(+)
+
 commit 114dec558be5a534f3d69ba72c67d058e1449f59
 Author: Волков Кирилл <volk13072008@gmail.com>
 Date:   2026-12-18 13:50:34 +0500
