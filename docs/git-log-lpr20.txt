@@ -1,0 +1,415 @@
+commit 114dec558be5a534f3d69ba72c67d058e1449f59
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:50:34 +0500
+
+    ЛПР19-20: отчёты и README
+
+ README.md              |  72 ++++++++-----
+ docs/otchet-lpr19.docx | Bin 0 -> 34540 bytes
+ docs/otchet-lpr19.md   | 274 ++++++++++++++++++++++++++++++++++++++++++++++++
+ docs/otchet-lpr20.docx | Bin 0 -> 27838 bytes
+ docs/otchet-lpr20.md   | 278 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 598 insertions(+), 26 deletions(-)
+
+commit 413628508d2ea9f0e157d1f8b5bbe6b21cac3283
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:47:16 +0500
+
+    ЛПР20 п.5: коллекция Postman
+
+ postman/LPR20_volkov.postman_collection.json  | 473 ++++++++++++++++++++++++++
+ postman/LPR20_volkov.postman_environment.json |  22 ++
+ 2 files changed, 495 insertions(+)
+
+commit 910d5cb1a5173ca5e5b7854a2d8404f2c1253b9b
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:28:43 +0500
+
+    ЛПР20 ⭐: статистика, журнал запросов, авторизация Sanctum
+
+ app/Http/Controllers/Api/AuthController.php        | 42 ++++++++++++++++++++++
+ app/Http/Controllers/Api/StatsController.php       | 34 ++++++++++++++++++
+ app/Http/Middleware/LogApiRequest.php              | 31 ++++++++++++++++
+ app/Models/User.php                                |  3 +-
+ bootstrap/app.php                                  | 10 +++++-
+ .../2026_12_18_132810_create_api_logs_table.php    | 26 ++++++++++++++
+ database/seeders/DatabaseSeeder.php                |  6 ++++
+ routes/api.php                                     | 12 ++++++-
+ 8 files changed, 161 insertions(+), 3 deletions(-)
+
+commit c2358b0fb7b30a8804bb5279a61196818ff10810
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:28:03 +0500
+
+    ЛПР20 п.4: ошибки в JSON
+
+ app/Http/Controllers/Api/ProductController.php |  4 ++++
+ bootstrap/app.php                              | 21 +++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+
+commit 319bf4bc8d5bca45b621f08615bf247ddba8fa2d
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:27:46 +0500
+
+    ЛПР20 п.3: API-контроллер
+
+ app/Http/Controllers/Api/ProductController.php | 68 ++++++++++++++++++++++++++
+ app/Http/Requests/Api/ProductApiRequest.php    | 34 +++++++++++++
+ routes/api.php                                 |  5 ++
+ 3 files changed, 107 insertions(+)
+
+commit c06ba9257563e1cc242aea50cc15930f9e8e2c1c
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:27:25 +0500
+
+    ЛПР20 п.2: формат ответа и ресурс
+
+ app/Http/Resources/ProductResource.php | 29 +++++++++++++++++++
+ app/Support/ApiFormat.php              | 51 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 80 insertions(+)
+
+commit 45887ef78cb12b012ac13efc7fb30abec51c05fb
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:27:10 +0500
+
+    ЛПР20 п.1: подключение API
+
+ bootstrap/app.php                                  |  1 +
+ composer.json                                      |  1 +
+ composer.lock                                      | 67 ++++++++++++++++-
+ config/sanctum.php                                 | 87 ++++++++++++++++++++++
+ ..._132705_create_personal_access_tokens_table.php | 33 ++++++++
+ routes/api.php                                     |  9 +++
+ 6 files changed, 197 insertions(+), 1 deletion(-)
+
+commit 7d6ab1843814aa6dca2ef3bafc0cd61e8452e42b
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:26:46 +0500
+
+    ЛПР19: git-log-lpr19.txt
+
+ docs/git-log-lpr19.txt | 322 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 322 insertions(+)
+
+commit 08c0783db31ce5b6edf8cee4a7dd00ce37cd3160
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:26:46 +0500
+
+    ЛПР19: цена и артикул в списке без переноса
+
+ resources/views/products/index.blade.php | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+commit 3c9ae8d28a762f15d5b2ea7ad236036b1f983bd7
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:26:35 +0500
+
+    ЛПР19 ⭐: фильтры, страница категорий, метки (многие-ко-многим)
+
+ app/Http/Controllers/CategoryController.php        | 30 ++++++++++++++++++++++
+ app/Http/Controllers/ProductController.php         | 22 ++++++++++++----
+ app/Http/Requests/ProductRequest.php               |  3 +++
+ app/Models/Product.php                             |  6 +++++
+ app/Models/Tag.php                                 | 19 ++++++++++++++
+ database/factories/TagFactory.php                  | 17 ++++++++++++
+ .../2026_12_18_132537_create_tags_table.php        | 22 ++++++++++++++++
+ .../2026_12_18_132538_create_product_tag_table.php | 22 ++++++++++++++++
+ database/seeders/DatabaseSeeder.php                |  6 ++++-
+ resources/views/categories/index.blade.php         | 26 +++++++++++++++++++
+ resources/views/layouts/app.blade.php              |  4 +++
+ resources/views/products/form.blade.php            | 13 ++++++++++
+ resources/views/products/index.blade.php           | 22 +++++++++++++++-
+ routes/web.php                                     |  2 ++
+ 14 files changed, 207 insertions(+), 7 deletions(-)
+
+commit 17c344f0c5ef51aee83b6192f07160ae1b4fef72
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:25:31 +0500
+
+    ЛПР19 п.6: CRUD
+
+ app/Http/Controllers/ProductController.php | 3 +++
+ 1 file changed, 3 insertions(+)
+
+commit a107d9fcd9fb547e72f7ae1f88cc8173f4c76d7d
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:25:26 +0500
+
+    ЛПР19 п.5: формы и валидация
+
+ app/Http/Controllers/ProductController.php | 23 +++++++++-
+ app/Http/Requests/ProductRequest.php       | 73 ++++++++++++++++++++++++++++++
+ resources/views/products/form.blade.php    | 59 ++++++++++++++++++++++++
+ 3 files changed, 153 insertions(+), 2 deletions(-)
+
+commit efa8c0a7a373ff653ec501fa79b8452fda23b7ee
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:24:38 +0500
+
+    ЛПР19 п.4: список
+
+ app/Http/Controllers/ProductController.php | 45 ++++++++++++++++++++++++++
+ app/Providers/AppServiceProvider.php       | 10 ++----
+ lang/ru.json                               |  7 ++++
+ lang/ru/pagination.php                     |  6 ++++
+ resources/views/layouts/app.blade.php      |  1 +
+ resources/views/products/index.blade.php   | 51 ++++++++++++++++++++++++++++++
+ routes/web.php                             |  3 ++
+ 7 files changed, 115 insertions(+), 8 deletions(-)
+
+commit 84abca5a54f12a7cff930203dbe01b4a2fa292e8
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:24:03 +0500
+
+    ЛПР19 п.3: изменение таблицы, фабрики, сидер
+
+ database/factories/CategoryFactory.php             | 20 ++++++++---------
+ database/factories/ProductFactory.php              | 26 +++++++++++++---------
+ ...18_132333_add_description_to_products_table.php | 24 ++++++++++++++++++++
+ database/seeders/DatabaseSeeder.php                | 16 ++++++-------
+ 4 files changed, 57 insertions(+), 29 deletions(-)
+
+commit e46e3616309b9d56af887dc9d766f19f648b45ae
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:23:30 +0500
+
+    ЛПР19 п.2: миграции и модели
+
+ app/Models/Category.php                            | 19 ++++++++++++
+ app/Models/Product.php                             | 28 +++++++++++++++++
+ database/factories/CategoryFactory.php             | 24 +++++++++++++++
+ database/factories/ProductFactory.php              | 24 +++++++++++++++
+ .../2026_12_18_132312_create_categories_table.php  | 29 ++++++++++++++++++
+ .../2026_12_18_132313_create_products_table.php    | 35 ++++++++++++++++++++++
+ 6 files changed, 159 insertions(+)
+
+commit 44204b86a3663641b6fb10d09fdedca95e41f783
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:23:12 +0500
+
+    ЛПР19 п.1: подключение MySQL
+
+ .env.example | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+commit 298bd7c5a36a164849f5e0336762313d5b52815f
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:12:00 +0500
+
+    ЛПР18: обновлён git-log-lpr18.txt
+
+ docs/git-log-lpr18.txt | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+commit 9ef1d46e2e3712a62feb28efa49ba9dedc8b6fc0
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:12:00 +0500
+
+    ЛПР18: скриншот каталога в отчёте
+
+ docs/otchet-lpr18.docx          | Bin 1735158 -> 2116686 bytes
+ docs/screenshots/01-catalog.png | Bin 0 -> 411888 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 04520d654e9f2be79b3f1c50cbd1ced6e74e6195
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:08:28 +0500
+
+    ЛПР18: обновлён git-log-lpr18.txt
+
+ docs/git-log-lpr18.txt | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+commit f2c7635da20ac46e99fbdf9a4e6f809d8e57ca55
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:08:28 +0500
+
+    ЛПР18: отчёт в Word со скриншотами
+
+ docs/otchet-lpr18.docx             | Bin 0 -> 1735158 bytes
+ docs/screenshots/02-product.png    | Bin 0 -> 347242 bytes
+ docs/screenshots/03-category.png   | Bin 0 -> 431529 bytes
+ docs/screenshots/04-feedback.png   | Bin 0 -> 288082 bytes
+ docs/screenshots/05-stats.png      | Bin 0 -> 314619 bytes
+ docs/screenshots/06-categories.png | Bin 0 -> 255131 bytes
+ docs/screenshots/07-404.png        | Bin 0 -> 281151 bytes
+ 7 files changed, 0 insertions(+), 0 deletions(-)
+
+commit e1b771935f99ff9fae88fb663fc78a372f1ec523
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:46:37 +0500
+
+    ЛПР18: обновлён git-log-lpr18.txt
+
+ docs/git-log-lpr18.txt | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+commit adac82272d6ace4757313701e6c485268c4c3380
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:46:37 +0500
+
+    ЛПР18: группа и код занятия в отчёте
+
+ docs/otchet-lpr18.md | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+commit a41b578016082973e360ef79839bab171a4441eb
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:39:47 +0500
+
+    ЛПР18: git-log-lpr18.txt
+
+ docs/git-log-lpr18.txt | 151 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 151 insertions(+)
+
+commit 9da29e77827e77296f1131d02c72f90e1d6f0603
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:39:47 +0500
+
+    ЛПР18: README и отчёт, удалены лишние файлы шаблона
+
+ AGENTS.md            |  47 ----
+ CLAUDE.md            |  47 ----
+ README.md            |  79 +++----
+ docs/otchet-lpr18.md | 636 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 671 insertions(+), 138 deletions(-)
+
+commit 1aebaa5cf9f66d0a210b4c557955d07f597d40ab
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:36:54 +0500
+
+    ЛПР18: часовой пояс приложения из .env
+
+ .env.example   | 1 +
+ config/app.php | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+commit 15d403eb67b00012b5f9cc23003d6babf833a59f
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:36:19 +0500
+
+    ЛПР18 ⭐: статистика, список категорий, своя страница 404
+
+ app/Http/Controllers/CatalogController.php   | 27 ++++++++++++++++++++++++---
+ resources/views/catalog/categories.blade.php | 12 ++++++++++++
+ resources/views/catalog/stats.blade.php      | 13 +++++++++++++
+ resources/views/errors/404.blade.php         |  7 +++++++
+ routes/web.php                               |  1 +
+ 5 files changed, 57 insertions(+), 3 deletions(-)
+
+commit 4f668a1afd57d786d90b96a772a79dbc392dc5fe
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:35:58 +0500
+
+    ЛПР18 п.6: POST-форма
+
+ app/Http/Controllers/PageController.php | 23 +++++++++++++++++++++++
+ resources/views/feedback.blade.php      | 11 +++++++++++
+ 2 files changed, 34 insertions(+)
+
+commit d31efc3a4c820372316523a53826bd56c7ecf3b0
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:35:47 +0500
+
+    ЛПР18 п.5: Blade-шаблоны
+
+ resources/views/catalog/index.blade.php | 43 +++++++++++++++++++++++++++++++++
+ resources/views/catalog/show.blade.php  | 28 +++++++++++++++++++++
+ resources/views/layouts/app.blade.php   | 36 +++++++++++++++++++++++++++
+ 3 files changed, 107 insertions(+)
+
+commit 0edd64128622310d8a9f9f202e38f08799cd9443
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:35:19 +0500
+
+    ЛПР18 п.4: контроллер каталога
+
+ app/Http/Controllers/CatalogController.php | 81 ++++++++++++++++++++++++++++++
+ routes/web.php                             | 15 +++++-
+ 2 files changed, 94 insertions(+), 2 deletions(-)
+
+commit 32d65da5dc10ad15303d0423000ba6a4c9dcfd88
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:34:32 +0500
+
+    ЛПР18 п.3: маршрут с параметром
+
+ routes/web.php | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+commit b12aa4a74826b4df99d3df785bb1c239354127c4
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:34:09 +0500
+
+    ЛПР18 п.2: настройки .env и config/lab.php
+
+ .env.example   | 12 +++++++++---
+ config/lab.php |  9 +++++++++
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+
+commit 0de7b5aea386de3f361ad52405b4430ccbd07a17
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:33:59 +0500
+
+    ЛПР18 п.1: установка Laravel
+
+ .editorconfig                                      |   18 +
+ .env.example                                       |   65 +
+ .gitattributes                                     |   11 +
+ .gitignore                                         |   27 +
+ .npmrc                                             |    2 +
+ AGENTS.md                                          |   47 +
+ CLAUDE.md                                          |   47 +
+ README.md                                          |   58 +
+ app/Http/Controllers/Controller.php                |    8 +
+ app/Models/User.php                                |   32 +
+ app/Providers/AppServiceProvider.php               |   24 +
+ artisan                                            |   18 +
+ bootstrap/app.php                                  |   21 +
+ bootstrap/cache/.gitignore                         |    2 +
+ bootstrap/providers.php                            |    7 +
+ composer.json                                      |   86 +
+ composer.lock                                      | 8578 ++++++++++++++++++++
+ config/app.php                                     |  126 +
+ config/auth.php                                    |  117 +
+ config/cache.php                                   |  136 +
+ config/database.php                                |  184 +
+ config/filesystems.php                             |   80 +
+ config/logging.php                                 |  140 +
+ config/mail.php                                    |  118 +
+ config/queue.php                                   |  129 +
+ config/services.php                                |   38 +
+ config/session.php                                 |  233 +
+ database/.gitignore                                |    1 +
+ database/factories/UserFactory.php                 |   45 +
+ .../0001_01_01_000000_create_users_table.php       |   49 +
+ .../0001_01_01_000001_create_cache_table.php       |   35 +
+ .../0001_01_01_000002_create_jobs_table.php        |   59 +
+ database/seeders/DatabaseSeeder.php                |   25 +
+ package.json                                       |   19 +
+ phpunit.xml                                        |   36 +
+ public/.htaccess                                   |   25 +
+ public/favicon.ico                                 |    0
+ public/index.php                                   |   20 +
+ public/robots.txt                                  |    2 +
+ resources/css/app.css                              |    9 +
+ resources/js/app.js                                |    1 +
+ resources/views/welcome.blade.php                  |  223 +
+ routes/console.php                                 |    8 +
+ routes/web.php                                     |    7 +
+ storage/app/.gitignore                             |    4 +
+ storage/app/private/.gitignore                     |    2 +
+ storage/app/public/.gitignore                      |    2 +
+ storage/framework/.gitignore                       |   10 +
+ storage/framework/cache/.gitignore                 |    4 +
+ storage/framework/cache/data/.gitignore            |    2 +
+ storage/framework/cache/locks/.gitignore           |    2 +
+ storage/framework/sessions/.gitignore              |    2 +
+ storage/framework/testing/.gitignore               |    2 +
+ storage/framework/views/.gitignore                 |    2 +
+ storage/logs/.gitignore                            |    2 +
+ tests/Feature/ExampleTest.php                      |   19 +
+ tests/TestCase.php                                 |   10 +
+ tests/Unit/ExampleTest.php                         |   16 +
+ vite.config.js                                     |   24 +
+ 59 files changed, 11019 insertions(+)
