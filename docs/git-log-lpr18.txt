@@ -1,3 +1,22 @@
+commit 9ef1d46e2e3712a62feb28efa49ba9dedc8b6fc0
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:12:00 +0500
+
+    ЛПР18: скриншот каталога в отчёте
+
+ docs/otchet-lpr18.docx          | Bin 1735158 -> 2116686 bytes
+ docs/screenshots/01-catalog.png | Bin 0 -> 411888 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 04520d654e9f2be79b3f1c50cbd1ced6e74e6195
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 13:08:28 +0500
+
+    ЛПР18: обновлён git-log-lpr18.txt
+
+ docs/git-log-lpr18.txt | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
 commit f2c7635da20ac46e99fbdf9a4e6f809d8e57ca55
 Author: Волков Кирилл <volk13072008@gmail.com>
 Date:   2026-12-18 13:08:28 +0500
