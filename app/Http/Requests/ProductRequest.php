@@ -27,6 +27,8 @@ class ProductRequest extends FormRequest
             'price'       => ['required', 'numeric', 'min:0', 'max:9999999'],
             'stock'       => ['required', 'integer', 'min:0', 'max:100000'],
             'is_active'   => ['boolean'],
+            'tags'        => ['array'],
+            'tags.*'      => ['integer', 'exists:tags,id'],
         ];
     }
 
@@ -50,6 +52,7 @@ class ProductRequest extends FormRequest
             'sku.unique'      => 'Товар с таким артикулом уже существует.',
             'sku.regex'       => 'Артикул: заглавные латинские буквы и цифры, через дефис (например, XM-RVC10).',
             'category_id.exists' => 'Выбранная категория не существует.',
+            'tags.*.exists'   => 'Выбранная метка не существует.',
         ];
     }
 

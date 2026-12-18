@@ -53,6 +53,19 @@
             <label class="form-check-label" for="is_active">В продаже</label>
         </div>
 
+        @php($checkedTags = old('tags', $product->tags->pluck('id')->all()))
+        <div class="mb-3">
+            <div class="form-label">Метки</div>
+            @foreach ($tags as $tag)
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" name="tags[]" value="{{ $tag->id }}" id="tag{{ $tag->id }}"
+                           class="form-check-input" @checked(in_array($tag->id, $checkedTags))>
+                    <label class="form-check-label" for="tag{{ $tag->id }}">{{ $tag->name }}</label>
+                </div>
+            @endforeach
+            @error('tags.*') <div class="text-danger small">{{ $message }}</div> @enderror
+        </div>
+
         <button class="btn btn-primary">Сохранить</button>
         <a href="{{ route('products.index') }}" class="btn btn-link">Отмена</a>
     </form>

@@ -14,6 +14,7 @@
                 <a class="nav-link" href="{{ route('catalog.index') }}">Каталог</a>
                 <a class="nav-link" href="{{ route('catalog.category') }}">Категории</a>
                 <a class="nav-link" href="{{ route('products.index') }}">Товары (БД)</a>
+                <a class="nav-link" href="{{ route('categories.index') }}">Категории (БД)</a>
                 <a class="nav-link" href="{{ route('feedback.form') }}">Обратная связь</a>
             </div>
         </div>
@@ -22,6 +23,9 @@
     <main class="container flex-grow-1">
         @if (session('status'))
             <div class="alert alert-success">{{ session('status') }}</div>
+        @endif
+        @if (session('error'))
+            <div class="alert alert-danger">{{ session('error') }}</div>
         @endif
         @yield('content')
     </main>

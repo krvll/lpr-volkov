@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
@@ -17,6 +18,7 @@ Route::prefix('catalog')->name('catalog.')->controller(CatalogController::class)
 });
 
 Route::resource('products', ProductController::class)->except(['show']);
+Route::resource('categories', CategoryController::class)->only(['index', 'destroy']);
 
 Route::get('/feedback', [PageController::class, 'feedbackForm'])->name('feedback.form');
 Route::post('/feedback', [PageController::class, 'feedbackSend'])->name('feedback.send');
