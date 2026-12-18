@@ -42,9 +42,9 @@
                     @endforeach
                 </td>
                 <td>{{ $product->category->name }}</td>
-                <td>{{ $product->sku }}</td>
-                <td>{{ number_format($product->price, 2, ',', ' ') }} ₽</td>
-                <td>{{ $product->stock }} шт.</td>
+                <td class="text-nowrap">{{ $product->sku }}</td>
+                <td class="text-nowrap">{{ number_format($product->price, 2, ',', ' ') }} ₽</td>
+                <td class="text-nowrap">{{ $product->stock }} шт.</td>
                 <td>
                     @if ($product->is_active)
                         <span class="badge bg-success">В продаже</span>
