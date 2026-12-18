@@ -1,3 +1,21 @@
+commit adac82272d6ace4757313701e6c485268c4c3380
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:46:37 +0500
+
+    ЛПР18: группа и код занятия в отчёте
+
+ docs/otchet-lpr18.md | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+commit a41b578016082973e360ef79839bab171a4441eb
+Author: Волков Кирилл <volk13072008@gmail.com>
+Date:   2026-12-18 12:39:47 +0500
+
+    ЛПР18: git-log-lpr18.txt
+
+ docs/git-log-lpr18.txt | 151 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 151 insertions(+)
+
 commit 9da29e77827e77296f1131d02c72f90e1d6f0603
 Author: Волков Кирилл <volk13072008@gmail.com>
 Date:   2026-12-18 12:39:47 +0500
