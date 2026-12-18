@@ -189,15 +189,15 @@ lpr_volkov ещё не было, а с флагом `--no-interaction` Laravel �
 
 ## 5. Скриншоты
 
-![Рисунок 1. Список товаров с пагинацией (/products)](screenshots/lpr19-01-list.png)
+![Рисунок 1. Список товаров с пагинацией, http://127.0.0.1:8104/products](screenshots/lpr19-01-list.png)
 
-![Рисунок 2. Форма с ошибками валидации](screenshots/lpr19-02-errors.png)
+![Рисунок 2. Форма с ошибками валидации, http://127.0.0.1:8104/products/create](screenshots/lpr19-02-errors.png)
 
-![Рисунок 3. Сообщение после добавления товара](screenshots/lpr19-03-added.png)
+![Рисунок 3. Сообщение после добавления товара, http://127.0.0.1:8104/products](screenshots/lpr19-03-added.png)
 
-![Рисунок 4. Сообщение после изменения товара](screenshots/lpr19-04-updated.png)
+![Рисунок 4. Сообщение после изменения товара (цена 74 990,50 → 69 990,00), http://127.0.0.1:8104/products](screenshots/lpr19-04-updated.png)
 
-![Рисунок 5. Сообщение после удаления товара](screenshots/lpr19-05-deleted.png)
+![Рисунок 5. Сообщение после удаления товара, http://127.0.0.1:8104/products](screenshots/lpr19-05-deleted.png)
 
 ## 6. Ответы на контрольные вопросы
 

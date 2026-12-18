@@ -42,7 +42,7 @@ Access-Control-Allow-Origin: *
 
 Заголовок ответа: **Content-Type: application/json**.
 
-![Рисунок 1. Ответ GET /api/ping в Postman](screenshots/lpr20-01-ping.png)
+![Рисунок 1. Ответ GET http://127.0.0.1:8104/api/ping в браузере Chrome](screenshots/lpr20-01-ping.png)
 
 ### Наблюдение 2. Запуск коллекции
 
@@ -103,7 +103,7 @@ Access-Control-Allow-Origin: *
 requests: 11 executed, 0 failed;  assertions: 25 executed, 0 failed
 ```
 
-![Рисунок 2. Результаты Run collection](screenshots/lpr20-02-run.png)
+![Рисунок 2. Результаты запуска коллекции «LPR20 Волков» (newman, отчёт htmlextra): 11 запросов, 25 проверок, 0 ошибок](screenshots/lpr20-02-run.png)
 
 **Второй запуск подряд:** все 25 проверок снова прошли (11 запросов, 0 ошибок). Товар
 создавался с тем же названием и артикулом VK-PRO1404, но запрос 7 в конце первого прогона его
