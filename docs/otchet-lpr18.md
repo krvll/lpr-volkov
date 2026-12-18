@@ -7,11 +7,11 @@
 
 | | | | |
 |---|---|---|---|
-| ФИО: Волков Кирилл | Группа: ГРУППА | N = 4 | V = 4 |
+| ФИО: Волков Кирилл | Группа: П 24-68б | N = 4 | V = 4 |
 | SLUG = volkov | PORT = 8104 | ITEMS = 6 | CODE_L = 2, CODE_D = 2 |
 | DB = lpr_volkov | PER_PAGE = 3 | MIN_LEN = 3 | STR_LEN = 112 |
 | SEED = 16 | PARENTS = 4 | ON_DELETE = restrict | SORT = сначала новые |
-| FORMAT = A | STAT = avg | | |
+| FORMAT = A | STAT = avg | Код занятия: U5-WGTH | |
 
 Расчёт: V = ((4 − 1) mod 30) + 1 = 4; PORT = 8100 + 4 = 8104; ITEMS = 5 + (4 mod 3) = 6;
 CODE_L = 2 + (4 mod 2) = 2; CODE_D = 2 + (4 mod 4) = 2 (код записи вида EL-01);
@@ -203,11 +203,12 @@ Route::get('/hello/{name?}', function (string $name = 'гость') {
 ```
 $ php artisan config:cache
 $ (в .env меняю LAB_CODE=TEST-CACHE)
-config('lab.code') → КОД-ЗАНЯТИЯ      (старое значение из кэша)
+config('lab.code') → U5-WGTH          (старое значение из кэша)
 env('LAB_CODE')    → NULL             (.env при кэше не читается)
-в подвале страницы → КОД-ЗАНЯТИЯ
+в подвале страницы → U5-WGTH
 $ php artisan config:clear
-config('lab.code') → новое значение из .env
+config('lab.code') → TEST-CACHE       (новое значение из .env)
+$ (возвращаю LAB_CODE=U5-WGTH)
 ```
 
 То есть после кэширования изменения в `.env` не видны, пока не выполнить `config:clear`
@@ -626,9 +627,9 @@ APP_LOCALE=ru
 
 LAB_STUDENT="Волков Кирилл"
 LAB_SLUG=volkov
-LAB_GROUP=ГРУППА
+LAB_GROUP="П 24-68б"
 LAB_N=4
-LAB_CODE=КОД-ЗАНЯТИЯ
+LAB_CODE=U5-WGTH
 ```
 
 ## 10. История коммитов
